@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+  Zasada 60 / 30 / 10
+  60% — void (granatowa pustka: tło, powierzchnie)
+  30% — indigo (poświata, metal karty, linie, panele)
+  10% — gold (chip, główne CTA, ikony, stany aktywne)
+  Tekst (ink / mute) jest neutralny i nie wchodzi do proporcji.
+*/
+:root {
+  --void: #06071a;
+  --void-2: #0c0e2c;
+  --indigo: #3d41b8;
+  --indigo-bright: #6c71f0;
+  --gold: #e4bc72;
+  --ink: #eeeefb;
+  --mute: #a3a6cf;
+  --line: rgb(160 165 255 / 0.14);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-void-2: var(--void-2);
+  --color-indigo: var(--indigo);
+  --color-indigo-bright: var(--indigo-bright);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --font-display: var(--font-doto);
+  --font-sans: var(--font-geist);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--void);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-geist), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-doto), monospace;
+  font-variation-settings: "ROND" 0;
+}
+
+/* Tło: pustka + indygowa poświata + ziarno */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 55% at 68% 22%, rgb(61 65 184 / 0.55), transparent 70%),
+    radial-gradient(45% 40% at 12% 85%, rgb(61 65 184 / 0.22), transparent 70%),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55)),
+    var(--void);
+}
+
+.bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.panel {
+  background: rgb(12 14 44 / 0.62);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Nagłówek hero odsłania GSAP (litera po literze) — ukryty do startu animacji */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-char {
+    opacity: 0;
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--gold);
+  color: var(--void);
+  padding: 0 1.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+.btn-primary:hover {
+  background: #f0cf90;
+}
+.btn-ghost {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 0 1.25rem;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.btn-ghost:hover {
+  background: rgb(61 65 184 / 0.25);
+  border-color: rgb(108 113 240 / 0.5);
+}
